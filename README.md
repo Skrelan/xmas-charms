@@ -2,18 +2,16 @@
 
 FirForm helps engineers create and inspect 3D models with Python. Use it to check
 model dimensions, make images, inspect assemblies, and prepare separate parts for
-3D printing. You can write designs yourself or use a coding agent such as Codex or
-Claude Code. No AI account or API key is needed to run firform.
+3D printing. You can write designs yourself or use a coding agent. No AI account or API key is needed to run firform.
 
 ## Design gallery
 
-Codex and Claude Code each designed a sailing ship and a Year of the Goat
-ornament. These renders show the CAD models. Printing and assembly remain
-unverified.
+These ornaments were developed with help from several AI models. The images
+show CAD renders. Physical printing and assembly remain unverified.
 
 ### Sailing ships
 
-| Voyager · Codex | Quest · Claude Code |
+| Voyager | Quest |
 | :---: | :---: |
 | ![Voyager ornament with a ship and blue-and-gold frame](docs/gallery/voyager.png) | ![Quest ornament with a ship inside a white woven cage](docs/gallery/quest.png) |
 
@@ -23,7 +21,7 @@ Turn the wheel beneath Voyager to rotate the ship. The animation shows the inten
 
 ### Year of the Goat · 2027
 
-| Willowbell · Codex | Ignis Capricorn · Claude Code |
+| Willowbell | Ignis Capricorn |
 | :---: | :---: |
 | ![Smiling goat in a red scarf under willow leaves](docs/gallery/willowbell.png) | ![White goat beneath a blue arch inside a woven gold enclosure](docs/gallery/ignis-capricorn.png) |
 
@@ -112,17 +110,17 @@ parts individually and specify their assembly and print positions. See the
 
 ## Use with a coding agent
 
-The optional skill gives Codex or Claude Code a short guide to firform. In this
+The optional skill gives coding agents a short guide to firform. In this
 repository, create the link for the agent you use:
 
-**Codex:**
+**For agents using `.agents/skills`**
 
 ```bash
 mkdir -p .agents/skills
 ln -s ../../skills/firform .agents/skills/firform
 ```
 
-**Claude Code:**
+**For agents using `.claude/skills`**
 
 ```bash
 mkdir -p .claude/skills
@@ -130,7 +128,7 @@ ln -s ../../skills/firform .claude/skills/firform
 ```
 
 Skip the link command if that link already exists. Restart or reload the agent
-session, then invoke `$firform` in Codex or `/firform` in Claude Code.
+session, then invoke `$firform` or `/firform` as supported by your agent.
 Agent discovery has not yet been independently tested. For use in another project,
 link its skill folder to this repository's `skills/firform` directory and install
 firform in that project's Python environment.
