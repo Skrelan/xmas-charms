@@ -32,3 +32,13 @@ profile; validate installation and tests on Linux/Windows; implement trustworthy
 thickness only with adversarial fixtures; run actual prints, assembly, cleaning and
 physical durability tests; execute paired agent benchmarks. Investigate upstream
 Trimesh warnings on empty/touching Boolean results. No remote push has been performed.
+
+Quest r2 (designs/quest) is a separate Voyager-theme design. It is a three-part
+ornament: a Fibonacci 5×8 laid-rope cage, a fractal spiral sea, and a galleon that
+spins on a point pivot and crown bearing. It introduces QuestLock QL48
+(designs/interface), a shared twist-lock with 45° cone seats, keyed gaps, end stops,
+flexure detents, and full and sector tolerance coupons. Build the kit with
+`uv run --extra cad python designs/quest/release.py NEW_FOLDER`. Rigid-body checks
+cover a full ship turn, lock insertion and turn, and lift limits; meshes validate.
+Printing, fit on library printers, spin friction and drop durability are unverified.
+Gaps found along the way are listed in docs/capability-gaps.md.
