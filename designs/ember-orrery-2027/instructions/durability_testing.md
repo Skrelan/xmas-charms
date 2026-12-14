@@ -1,0 +1,9 @@
+# Qualification plan · no drop rating
+
+No physical results are available. The 12.2 m goal remains experimental. At the modeled solid mass, mgh is approximately 4.36 J at 12.2 m with g=9.81 m/s² and no air resistance. This gives neither peak force nor a survival prediction.
+
+1. Record machine, PLA lot, print settings, part weights, slot version, cord, knot, photographs and sample ID. Test several independent builds including mixed printers. Reject defects. Cycle the joint ten times and check for slack, cracks, stress whitening or cord abrasion. Hang just above a padded catch tray in an isolated enclosure and check tilt and retention immediately and after 24 hours.
+2. Use a controlled drop-test facility with a fully enclosed catch area, remote release, fragment containment and an exclusion zone free of people, animals and property. No balconies, rooftops, stairwells or open heights. If facilities are unavailable, leave drop performance unverified.
+3. Start at 0.25 m on a compliant surface. If intact, progress through 0.5, 1 and 2 m. Record orientation, actual height from lowest point and surface. Repeat on a documented rigid target starting again at the lowest level. Use separate sets for face, back, loop, side and base impacts. Use fresh specimens to distinguish single impacts from accumulated damage.
+4. Only a suitably equipped professional lab should progress to 3, 6, 9 and 12.2 m. Stop at any chip, whitening, crack, layer separation, pulled tongue, slipped knot, lost function or released part. Inspect after every trial once the enclosure is safe. Recheck seating, removal and hanging before proceeding.
+5. Report counts and failures for each condition and retain failed parts. A successful sample applies only to its test conditions. Never infer a rating from geometry or a shorter fall.
