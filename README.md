@@ -7,18 +7,25 @@ Claude Code. No AI account or API key is needed to run firform.
 
 ## Design gallery
 
-Two maritime-inspired ornaments show what coding agents can create with the framework.
-These are renderings of generated 3D models; physical printing and assembly have not
-been verified.
+Codex and Claude Code each designed a sailing ship and a Year of the Goat
+ornament. These renders show the CAD models. Printing and assembly remain
+unverified.
+
+### Sailing ships
 
 | Voyager · Codex | Quest · Claude Code |
 | :---: | :---: |
 | ![Voyager ornament with a ship and blue-and-gold frame](docs/gallery/voyager.png) | ![Quest ornament with a ship inside a white woven cage](docs/gallery/quest.png) |
 
-**Voyager in motion:** the animation illustrates the intended movement of the ship
-and wheel. It is a model preview, not footage of a physical mechanism.
+Turn the wheel beneath Voyager to rotate the ship. The animation shows the intended motion.
 
 ![Animated rendering of the Voyager ornament](docs/gallery/voyager-motion.gif)
+
+### Year of the Goat · 2027
+
+| Willowbell · Codex | Ignis Capricorn · Claude Code |
+| :---: | :---: |
+| ![Smiling goat in a red scarf under willow leaves](docs/gallery/willowbell.png) | ![White goat beneath a blue arch inside a woven gold enclosure](docs/gallery/ignis-capricorn.png) |
 
 ```mermaid
 flowchart LR
