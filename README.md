@@ -1,9 +1,24 @@
-# cadkit
+# firform
 
-Cadkit helps engineers create and inspect 3D models with Python. Use it to check
+FirForm helps engineers create and inspect 3D models with Python. Use it to check
 model dimensions, make images, inspect assemblies, and prepare separate parts for
 3D printing. You can write designs yourself or use a coding agent such as Codex or
-Claude Code. No AI account or API key is needed to run cadkit.
+Claude Code. No AI account or API key is needed to run firform.
+
+## Design gallery
+
+Two maritime-inspired ornaments show what coding agents can create with the framework.
+These are renderings of generated 3D models; physical printing and assembly have not
+been verified.
+
+| Voyager · Codex | Quest · Claude Code |
+| :---: | :---: |
+| ![Voyager ornament with a ship and blue-and-gold frame](docs/gallery/voyager.png) | ![Quest ornament with a ship inside a white woven cage](docs/gallery/quest.png) |
+
+**Voyager in motion:** the animation illustrates the intended movement of the ship
+and wheel. It is a model preview, not footage of a physical mechanism.
+
+![Animated rendering of the Voyager ornament](docs/gallery/voyager-motion.gif)
 
 ```mermaid
 flowchart LR
@@ -23,22 +38,22 @@ system. Then open a terminal in the repository folder and run:
 
 ```bash
 uv sync --locked --extra cad
-uv run cadkit doctor
+uv run firform doctor
 ```
 
 The first command installs Python 3.12 and the project's dependencies if needed.
 The second reports which tools are available. Installation needs internet access;
-normal cadkit commands work locally.
+normal firform commands work locally.
 
 ## 2. Try an example
 
 This example builds three separate colored parts, checks them, and creates a package:
 
 ```bash
-uv run cadkit build examples/assembly.py -o build/assembly
-uv run cadkit inspect build/assembly/assembly.json
-uv run cadkit validate build/assembly/assembly.json
-uv run cadkit package build/assembly/assembly.json -o build/manufacturing
+uv run firform build examples/assembly.py -o build/assembly
+uv run firform inspect build/assembly/assembly.json
+uv run firform validate build/assembly/assembly.json
+uv run firform package build/assembly/assembly.json -o build/manufacturing
 ```
 
 Look in `build/manufacturing/` for:
@@ -53,7 +68,7 @@ Look in `build/manufacturing/` for:
 
 Each command prints a compact JSON report in the terminal. A successful build or
 validation does not guarantee a successful print. Choose a **new output folder** each
-time: cadkit avoids overwriting existing files. For example, replace `build/assembly`
+time: firform avoids overwriting existing files. For example, replace `build/assembly`
 with `build/assembly2` and use that path in the following commands.
 
 ## 3. Make your own design
@@ -63,7 +78,7 @@ Create a file called `my_design.py`:
 ```python
 from pathlib import Path
 import trimesh
-from cadkit import Design
+from firform import Design
 
 
 def build(output: Path) -> None:
@@ -76,9 +91,9 @@ def build(output: Path) -> None:
 Build it and make a picture:
 
 ```bash
-uv run cadkit build my_design.py -o build/my-design
-uv run cadkit render build/my-design/assembly.json -o build/my-design.png
-uv run cadkit view build/my-design/assembly.json -o build/my-viewer.html --open
+uv run firform build my_design.py -o build/my-design
+uv run firform render build/my-design/assembly.json -o build/my-design.png
+uv run firform view build/my-design/assembly.json -o build/my-viewer.html --open
 ```
 
 You can use [Trimesh](https://trimesh.org/) and NumPy for meshes and mathematical
@@ -90,40 +105,40 @@ parts individually and specify their assembly and print positions. See the
 
 ## Use with a coding agent
 
-The optional skill gives Codex or Claude Code a short guide to cadkit. In this
+The optional skill gives Codex or Claude Code a short guide to firform. In this
 repository, create the link for the agent you use:
 
 **Codex:**
 
 ```bash
 mkdir -p .agents/skills
-ln -s ../../skills/agentic-cad .agents/skills/agentic-cad
+ln -s ../../skills/firform .agents/skills/firform
 ```
 
 **Claude Code:**
 
 ```bash
 mkdir -p .claude/skills
-ln -s ../../skills/agentic-cad .claude/skills/agentic-cad
+ln -s ../../skills/firform .claude/skills/firform
 ```
 
 Skip the link command if that link already exists. Restart or reload the agent
-session, then invoke `$agentic-cad` in Codex or `/agentic-cad` in Claude Code.
+session, then invoke `$firform` in Codex or `/firform` in Claude Code.
 Agent discovery has not yet been independently tested. For use in another project,
-link its skill folder to this repository's `skills/agentic-cad` directory and install
-cadkit in that project's Python environment.
+link its skill folder to this repository's `skills/firform` directory and install
+firform in that project's Python environment.
 
 ## Before printing
 
 Review the reports and use a slicer configured for your own printer and material.
-Cadkit can estimate build-volume fit, solid-material mass, and overhang area, but it
+FirForm can estimate build-volume fit, solid-material mass, and overhang area, but it
 does not currently verify wall thickness, structural strength, cleaning access, or
 assembly motion. The slicer integration has not been tested with a real slicer.
 Physical printing, assembly, and durability have not yet been verified. STL files
 have no reliable unit or color metadata; treat dimensions as millimeters and use the
 package instructions for material and color.
 
-Only run design scripts you trust. `cadkit build` executes Python with your user
+Only run design scripts you trust. `firform build` executes Python with your user
 permissions; it is not a security sandbox.
 
 ## More information

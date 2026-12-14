@@ -4,8 +4,8 @@ from pathlib import Path
 
 import trimesh
 
-from cadkit import Design
-from cadkit.contracts import Connection, load_assembly, write_json
+from firform import Design
+from firform.contracts import Connection, load_assembly, write_json
 
 
 def translation(x: float, y: float, z: float) -> list[list[float]]:

@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-os.environ.setdefault("MPLCONFIGDIR", "/tmp/cadkit-matplotlib")
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/firform-matplotlib")
 import matplotlib
 
 matplotlib.use("Agg")

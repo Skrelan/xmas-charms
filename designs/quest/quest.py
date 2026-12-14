@@ -724,9 +724,9 @@ def solids(kind="loxodrome"):
 
 
 def write_design(output: Path, kind: str = "loxodrome", revision: str = "r1") -> Path:
-    """Write a cadkit assembly. Assembly placement is identity: solids are built in place."""
-    from cadkit import Design
-    from cadkit.contracts import Connection, load_assembly, write_json
+    """Write a firform assembly. Assembly placement is identity: solids are built in place."""
+    from firform import Design
+    from firform.contracts import Connection, load_assembly, write_json
 
     shapes = solids(kind)
     lift = {"cage": 0.0, "sea": -ql.FLANGE_BOTTOM, "ship": -KEEL_Z}

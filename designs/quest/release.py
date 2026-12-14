@@ -2,7 +2,7 @@
 
     uv run --extra cad python designs/quest/release.py build/quest/r3/release
 
-Steps: cadkit build -> cadkit package -> extra renders, spin viewer, motion checks,
+Steps: firform build -> firform package -> extra renders, spin viewer, motion checks,
 QuestLock and pivot test coupons, part estimates, documentation copies.
 Everything is deterministic. Nothing here talks to a printer or slicer.
 """
@@ -22,10 +22,10 @@ import checks  # noqa: E402
 import quest as q  # noqa: E402
 from quest import ql  # noqa: E402
 
-from cadkit.contracts import Profile, load_assembly, write_json  # noqa: E402
-from cadkit.execution import build  # noqa: E402
-from cadkit.packaging import package  # noqa: E402
-from cadkit.visualization import render, section, viewer  # noqa: E402
+from firform.contracts import Profile, load_assembly, write_json  # noqa: E402
+from firform.execution import build  # noqa: E402
+from firform.packaging import package  # noqa: E402
+from firform.visualization import render, section, viewer  # noqa: E402
 
 SCRIPT = HERE / "r3" / "quest_r3.py"
 KIND = "phyllotaxis"
@@ -156,7 +156,7 @@ def main(out: Path):
     viewer(assembly, kit / "viewer-spin.html", rotate_z=("ship",))
     write_json(kit / "motion.json", checks.run(KIND))
     coupons(kit / "coupons")
-    from cadkit.geometry import parts
+    from firform.geometry import parts
 
     write_json(
         kit / "estimates.json",
