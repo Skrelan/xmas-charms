@@ -19,7 +19,7 @@ def package(path: Path, output: Path, profile: Profile) -> dict:
     if output.exists():
         raise FileExistsError(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".cadkit-package-", dir=output.parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix=".firform-package-", dir=output.parent) as temporary:
         stage = Path(temporary) / "package"
         stage.mkdir()
         # Copy only declared artifacts; never recursively include unrelated user files.

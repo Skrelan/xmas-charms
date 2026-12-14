@@ -23,6 +23,6 @@
   "print_duration_target_minutes": 60,
   "notes": [
     "Build volume is the smaller Ultimaker S3/2+ class; verify the library machine.",
-    "max_weight_g is a preference; solid mass in cadkit reports is an upper bound."
+    "max_weight_g is a preference; solid mass in firform reports is an upper bound."
   ]
 }

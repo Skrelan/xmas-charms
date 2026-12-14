@@ -1,4 +1,4 @@
-"""Quest r1 concept: loxodrome enclosure. Build with: cadkit build THIS_FILE -o NEW_DIR"""
+"""Quest r1 concept: loxodrome enclosure. Build with: firform build THIS_FILE -o NEW_DIR"""
 
 import sys
 from pathlib import Path

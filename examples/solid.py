@@ -4,7 +4,7 @@ from pathlib import Path
 
 from build123d import Box, Cylinder
 
-from cadkit import Design
+from firform import Design
 
 
 def build(output: Path) -> None:
