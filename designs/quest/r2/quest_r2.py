@@ -1,5 +1,8 @@
 """Quest r2: Fibonacci 5x8 laid-rope lattice, scroll collar, spinning galleon.
 
+The ship geometry is shared with r3, so this now builds the r3 galleon; the original
+r2 ship is in commit dde5f00.
+
 Build with: uv run cadkit build designs/quest/r2/quest_r2.py -o NEW_DIR
 """
 

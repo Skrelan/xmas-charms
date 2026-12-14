@@ -1,6 +1,6 @@
 """Build the complete Quest manufacturing kit into a NEW directory.
 
-    uv run --extra cad python designs/quest/release.py build/quest/r2/release
+    uv run --extra cad python designs/quest/release.py build/quest/r3/release
 
 Steps: cadkit build -> cadkit package -> extra renders, spin viewer, motion checks,
 QuestLock and pivot test coupons, part estimates, documentation copies.
@@ -27,7 +27,7 @@ from cadkit.execution import build  # noqa: E402
 from cadkit.packaging import package  # noqa: E402
 from cadkit.visualization import render, section, viewer  # noqa: E402
 
-SCRIPT = HERE / "r2" / "quest_r2.py"
+SCRIPT = HERE / "r3" / "quest_r3.py"
 KIND = "phyllotaxis"
 
 # Assumptions for the rough estimates below. None of these come from a slicer.

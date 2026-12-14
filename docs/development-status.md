@@ -72,3 +72,6 @@ flexure detents, and full and sector tolerance coupons. Build the kit with
 cover a full ship turn, lock insertion and turn, and lift limits; meshes validate.
 Printing, fit on library printers, spin friction and drop durability are unverified.
 Gaps found along the way are listed in docs/capability-gaps.md.
+Quest r3 reworks only the galleon (braced square sails with yards, jib, staysails,
+spanker, laid-rope topmast, longer hull) so it reads as a ship from every side; the
+same rigid-body checks pass. Release now builds r3.
