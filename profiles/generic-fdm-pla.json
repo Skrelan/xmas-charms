@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "generic-fdm-pla",
+  "technology": "FDM",
+  "material": "PLA",
+  "density_g_cm3": 1.24,
+  "build_volume_mm": [
+    220,
+    220,
+    250
+  ],
+  "nozzle_mm": 0.4,
+  "layer_height_mm": 0.2,
+  "min_feature_mm": 1.2,
+  "preferred_wall_mm": 1.6,
+  "overhang_angle_deg": 45,
+  "supports": "avoid",
+  "mating_clearance_mm": 0.25,
+  "max_dimensions_mm": null,
+  "max_weight_g": null,
+  "max_colors": null,
+  "max_parts": null,
+  "allowed_joining_methods": [],
+  "adhesives_allowed": true,
+  "cleaning_targets": [],
+  "durability_targets": [],
+  "print_duration_target_minutes": null,
+  "notes": [
+    "Generic starting assumptions; verify actual printer and filament."
+  ]
+}

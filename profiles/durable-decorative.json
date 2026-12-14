@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "id": "durable-decorative",
+  "technology": "FDM",
+  "material": "PLA",
+  "density_g_cm3": 1.24,
+  "build_volume_mm": [
+    220,
+    220,
+    250
+  ],
+  "nozzle_mm": 0.4,
+  "layer_height_mm": 0.2,
+  "min_feature_mm": 2.0,
+  "preferred_wall_mm": 2.4,
+  "overhang_angle_deg": 45,
+  "supports": "avoid",
+  "mating_clearance_mm": 0.25,
+  "max_dimensions_mm": [
+    120.0,
+    120.0,
+    180.0
+  ],
+  "max_weight_g": 150.0,
+  "max_colors": 4,
+  "max_parts": 12,
+  "allowed_joining_methods": [],
+  "adhesives_allowed": true,
+  "cleaning_targets": [
+    "Accessible openings for hand cleaning and support removal",
+    "Avoid narrow inaccessible cavities"
+  ],
+  "durability_targets": [
+    "Reinforce hanging features and their attachment regions",
+    "Minimize long fragile projections",
+    "Physical two-meter drop test on documented surface; unverified"
+  ],
+  "print_duration_target_minutes": null,
+  "notes": [
+    "Preferences are design objectives, not validated strength or cleaning claims."
+  ]
+}

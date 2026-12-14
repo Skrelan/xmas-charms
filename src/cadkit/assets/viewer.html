@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>cadkit assembly viewer</title>
+<style>body{margin:0;background:#edf0f3;color:#243040;font:14px system-ui}canvas{width:100vw;height:100vh;display:block;touch-action:none}aside{position:absolute;top:16px;left:16px;padding:16px;background:#fffe;border-radius:8px;max-width:260px}label{display:block;margin:8px 0}button{margin:4px}p{font-size:12px}</style>
+<canvas id="canvas" aria-label="Interactive model"></canvas><aside><strong>cadkit · assembly (mm)</strong><div id="parts"></div>
+<label>Explode <input id="explode" type="range" min="0" max="1" step=".01" value="0"></label>
+<label><input id="wire" type="checkbox"> Wireframe</label><button id="reset">Reset view</button><p>Drag to rotate · wheel to zoom<br>Shift-drag / right-drag to pan<br>Software preview; approximate transparency and depth sorting.</p></aside>
+<script>
+const model=__MODEL_DATA__;
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
+let yaw=-.6,pitch=.5,zoom=1,pan=[0,0],drag=null;
+const all=model.flatMap(p=>p.vertices);
+const lo=[0,1,2].map(i=>Math.min(...all.map(v=>v[i]).slice(0,50000)));
+const hi=[0,1,2].map(i=>Math.max(...all.map(v=>v[i]).slice(0,50000)));
+// Reduce instead of spread for models exceeding browser argument limits.
+for(const v of all)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],v[i]);hi[i]=Math.max(hi[i],v[i]);}
+const center=lo.map((x,i)=>(x+hi[i])/2),span=Math.max(...hi.map((x,i)=>x-lo[i]),1);
+for(const [i,p] of model.entries()){
+ const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=p.visible;
+ check.onchange=()=>{p.visible=check.checked;draw();};label.append(check,document.createTextNode(' '+p.id));document.getElementById('parts').append(label);
+ p.center=[0,1,2].map(j=>p.vertices.reduce((s,v)=>s+v[j],0)/p.vertices.length);
+ let dir=p.center.map((v,j)=>v-center[j]),norm=Math.hypot(...dir);if(norm<1e-8){dir=[0,0,0];dir[i%3]=1;norm=1;}p.direction=dir.map(v=>v/norm);
+}
+function draw(){
+ canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.clearRect(0,0,innerWidth,innerHeight);
+ const scale=Math.min(innerWidth,innerHeight)*.7/span*zoom,ex=+document.getElementById('explode').value*span;
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),tri=[];
+ for(const p of model){if(!p.visible)continue;
+  const vertices=p.vertices.map(v=>{let [x,y,z]=v.map((w,i)=>w-center[i]+p.direction[i]*ex);let a=cy*x-sy*y,b=sy*x+cy*y;return[a,cp*z-sp*b,cp*b+sp*z];});
+  for(const f of p.faces){const v=f.map(i=>vertices[i]);tri.push({v,depth:v.reduce((s,w)=>s+w[2],0)/3,color:p.color});}
+ }
+ tri.sort((a,b)=>a.depth-b.depth);
+ for(const t of tri){ctx.beginPath();t.v.forEach((v,i)=>{const x=innerWidth/2+pan[0]+v[0]*scale,y=innerHeight/2+pan[1]-v[1]*scale;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.fillStyle=t.color;ctx.fill();if(document.getElementById('wire').checked){ctx.strokeStyle='#3338';ctx.lineWidth=.4;ctx.stroke();}}
+}
+canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};canvas.setPointerCapture(e.pointerId);};
+canvas.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.pan){pan[0]+=dx;pan[1]+=dy;}else{yaw+=dx*.01;pitch=Math.max(-1.55,Math.min(1.55,pitch+dy*.01));}drag.x=e.clientX;drag.y=e.clientY;draw();};
+canvas.onpointerup=()=>drag=null;canvas.oncontextmenu=e=>e.preventDefault();canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.05,Math.min(20,zoom*Math.exp(-e.deltaY*.001)));draw();};
+document.getElementById('explode').oninput=draw;document.getElementById('wire').onchange=draw;
+document.getElementById('reset').onclick=()=>{yaw=-.6;pitch=.5;zoom=1;pan=[0,0];document.getElementById('explode').value=0;draw();};window.onresize=draw;draw();
+</script></html>

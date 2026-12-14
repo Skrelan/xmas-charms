@@ -1,0 +1,220 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "default": "generic-fdm-pla",
+      "title": "Id",
+      "type": "string"
+    },
+    "technology": {
+      "const": "FDM",
+      "default": "FDM",
+      "title": "Technology",
+      "type": "string"
+    },
+    "material": {
+      "default": "PLA",
+      "title": "Material",
+      "type": "string"
+    },
+    "density_g_cm3": {
+      "default": 1.24,
+      "exclusiveMinimum": 0,
+      "title": "Density G Cm3",
+      "type": "number"
+    },
+    "build_volume_mm": {
+      "default": [
+        220,
+        220,
+        250
+      ],
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      ],
+      "title": "Build Volume Mm",
+      "type": "array"
+    },
+    "nozzle_mm": {
+      "default": 0.4,
+      "exclusiveMinimum": 0,
+      "title": "Nozzle Mm",
+      "type": "number"
+    },
+    "layer_height_mm": {
+      "default": 0.2,
+      "exclusiveMinimum": 0,
+      "title": "Layer Height Mm",
+      "type": "number"
+    },
+    "min_feature_mm": {
+      "default": 1.2,
+      "exclusiveMinimum": 0,
+      "title": "Min Feature Mm",
+      "type": "number"
+    },
+    "preferred_wall_mm": {
+      "default": 1.6,
+      "exclusiveMinimum": 0,
+      "title": "Preferred Wall Mm",
+      "type": "number"
+    },
+    "overhang_angle_deg": {
+      "default": 45,
+      "maximum": 90,
+      "minimum": 0,
+      "title": "Overhang Angle Deg",
+      "type": "number"
+    },
+    "supports": {
+      "default": "avoid",
+      "enum": [
+        "avoid",
+        "allowed",
+        "required"
+      ],
+      "title": "Supports",
+      "type": "string"
+    },
+    "mating_clearance_mm": {
+      "default": 0.25,
+      "minimum": 0,
+      "title": "Mating Clearance Mm",
+      "type": "number"
+    },
+    "max_dimensions_mm": {
+      "anyOf": [
+        {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Dimensions Mm"
+    },
+    "max_weight_g": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Weight G"
+    },
+    "max_colors": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Colors"
+    },
+    "max_parts": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Parts"
+    },
+    "allowed_joining_methods": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Joining Methods",
+      "type": "array"
+    },
+    "adhesives_allowed": {
+      "default": true,
+      "title": "Adhesives Allowed",
+      "type": "boolean"
+    },
+    "cleaning_targets": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Cleaning Targets",
+      "type": "array"
+    },
+    "durability_targets": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Durability Targets",
+      "type": "array"
+    },
+    "print_duration_target_minutes": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Print Duration Target Minutes"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "title": "Profile",
+  "type": "object"
+}
