@@ -52,17 +52,17 @@ def render(
     for index, name in enumerate(views):
         ax = fig.add_subplot(rows, columns, index + 1, projection="3d")
         ax.set_proj_type("persp" if name == "perspective" else "ortho")
-        for mesh in model.geometry.values():
-            rgba = mesh.visual.face_colors / 255
-            collection = Poly3DCollection(
-                mesh.triangles,
-                facecolors=rgba,
-                edgecolors="#333333" if wireframe else (0, 0, 0, 0),
-                linewidths=0.25,
-                shade=True,
-                zsort="average",
-            )
-            ax.add_collection3d(collection)
+        # Sort faces together so open cages can show parts inside them.
+        meshes = list(model.geometry.values())
+        collection = Poly3DCollection(
+            np.concatenate([mesh.triangles for mesh in meshes]),
+            facecolors=np.concatenate([mesh.visual.face_colors for mesh in meshes]) / 255,
+            edgecolors="#333333" if wireframe else (0, 0, 0, 0),
+            linewidths=0.25,
+            shade=True,
+            zsort="average",
+        )
+        ax.add_collection3d(collection)
         ax.set_xlim(center[0] - radius, center[0] + radius)
         ax.set_ylim(center[1] - radius, center[1] + radius)
         ax.set_zlim(center[2] - radius, center[2] + radius)
@@ -118,7 +118,7 @@ def section(path: Path, output: Path, origin: list[float], normal: list[float]) 
     }
 
 
-def viewer(path: Path, output: Path) -> None:
+def viewer(path: Path, output: Path, *, rotate_z: tuple[str, ...] = ()) -> None:
     """Self-contained canvas viewer: no CDN, web server, or network dependencies."""
     payload = []
     for part, mesh in parts(path):
@@ -127,10 +127,13 @@ def viewer(path: Path, output: Path) -> None:
                 "id": part.id,
                 "color": part.color,
                 "visible": part.visible,
+                "rotates": part.id in rotate_z,
                 "vertices": mesh.vertices.tolist(),
                 "faces": mesh.faces.tolist(),
             }
         )
+    if set(rotate_z) - {item["id"] for item in payload}:
+        raise ValueError("unknown rotating part")
     template = (Path(__file__).parent / "assets" / "viewer.html").read_text()
     # Escaping '<' prevents geometry metadata from terminating a script element.
     data = json.dumps(payload, allow_nan=False).replace("<", "\\u003c")

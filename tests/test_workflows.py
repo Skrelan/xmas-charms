@@ -129,3 +129,16 @@ def test_invalid_validation_exit(tmp_path):
     code, report = cli("validate", tmp_path / "open.stl")
     assert code == 1
     assert not report["valid"]
+
+
+def test_viewer_rotation_group(tmp_path):
+    design = Design("rotor")
+    for name in ["axle", "base"]:
+        design.add(name, trimesh.creation.box([2, 2, 2]))
+    path = design.write(tmp_path / "rotor")
+    out = tmp_path / "turn.html"
+    viewer(path, out, rotate_z=("axle",))
+    model = json.loads(out.read_text().split("const model=")[1].split(";")[0])
+    assert [part["id"] for part in model if part["rotates"]] == ["axle"]
+    with pytest.raises(ValueError, match="unknown rotating part"):
+        viewer(path, tmp_path / "invalid.html", rotate_z=("missing",))
