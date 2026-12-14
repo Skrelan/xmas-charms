@@ -290,13 +290,16 @@ def rounded_box(x0, x1, half_y, z0, z1, r=1.2):
     return sq.extrude(z1 - z0).translate(((x0 + x1) / 2, 0, z0))
 
 
-def sail_panel(x, z0, height, width, bottom=None, billow=2.0, thick=2.2):
+def sail_panel(x, z0, height, width, bottom=None, billow=None, thick=2.2):
     """One wind-filled square sail. Billow is zero at top and bottom edges, so stacked
     panels meet at full thickness and read as separate sails bent to their yards.
 
+    The belly is a half sine, so its steepest face leans pi * billow / height from
+    vertical; billow is capped at 0.28 * height to keep that under 45 degrees.
     Only the lowest panel uses ``bottom``: it widens from the deck at 38 degrees from
     vertical so its lower corners never overhang.
     """
+    billow = min(0.28 * height, 2.6) if billow is None else billow
     body = M.cube((thick, 1, 1)).translate((-thick / 2, -0.5, 0)).refine(24)
     flare = np.tan(np.radians(38))
 
@@ -311,13 +314,41 @@ def sail_panel(x, z0, height, width, bottom=None, billow=2.0, thick=2.2):
     return body.warp_batch(warp)
 
 
-def rig(x, z0, tiers, bottom=9.0):
-    """Stack of sails, each narrower than the one below (no overhanging corners)."""
+def yard(x, z, width, thick=2.2):
+    """Spar across the head of a sail. It grows out of the sail at 45 degrees in both
+    directions, so its arms and lower face print without support."""
+    return M.batch_hull(
+        [
+            # arms flare 0.9 mm over 1.1 mm of height: 39 degrees from vertical
+            M.cube((thick, width, 0.2), True).translate((x, 0, z - 1.6)),
+            M.cube((thick + 1.0, width + 1.8, 0.8), True).translate((x, 0, z)),
+        ]
+    )
+
+
+def rig(x, z0, tiers, bottom=9.0, brace=0.0):
+    """Stack of sails, each narrower than the one below (no overhanging corners), with
+    a yard at the head of every sail so the stack reads as separate canvases.
+
+    ``brace`` turns the whole stack about the mast, as a crew trims yards to the wind.
+    A turn about a vertical axis leaves every overhang angle unchanged."""
     panels, z = [], z0
     for i, (height, width) in enumerate(tiers):
         panels.append(sail_panel(x, z, height + 0.3, width, bottom if i == 0 else None))
         z += height
-    return union(panels), z
+        panels.append(yard(x, z, width))
+    stack = union(panels).translate((-x, 0, 0)).rotate((0, 0, brace)).translate((x, 0, 0))
+    return stack, z + 0.4
+
+
+def flat_sail(outline, thick=1.6):
+    """Fore-and-aft sail: a thin panel in the XZ plane from an (x, z) outline. Its lower
+    edge must rise at 45 degrees or more, or sit on something."""
+    pts = np.asarray(outline, float)
+    area = np.sum(pts[:, 0] * np.roll(pts[:, 1], -1) - np.roll(pts[:, 0], -1) * pts[:, 1])
+    pts = pts if area > 0 else pts[::-1]  # counter-clockwise for a positive fill
+    panel = CS([[tuple(p) for p in pts]]).extrude(thick).rotate((90, 0, 0))
+    return panel.translate((0, thick / 2, 0))
 
 
 def bow_taper(v):
@@ -332,67 +363,125 @@ def bow_taper(v):
 def ship(top_pin_tip_z: float) -> M:
     """Galleon in assembly coordinates. Keel bottom at KEEL_Z on the spin axis."""
     deck = 7.0
+    k = 1.08  # hull length scale (r3: a longer hull holds the middle of the cage)
     hull_pts = np.vstack(
         [
-            ellipse_ring(13.0, 3.4, 0.0),
+            ellipse_ring(13.0 * k, 3.4, 0.0),
             ellipse_ring(5.9, 5.9, 0.0),
-            ellipse_ring(15.6, 6.0, 3.6),
-            ellipse_ring(16.8, 6.4, deck),
+            ellipse_ring(15.6 * k, 6.2, 3.6),
+            ellipse_ring(16.8 * k, 6.7, deck),
         ]
     )
-    hull = M.hull_points(hull_pts.tolist()).refine_to_length(0.8).warp_batch(bow_taper)
+    taper = lambda v: bow_taper(v / [k, 1, 1]) * [k, 1, 1]  # noqa: E731
+    hull = M.hull_points(hull_pts.tolist()).refine_to_length(0.8).warp_batch(taper)
+    stern, bow = -16.8 * k, 16.8 * k
+    # Castle bases are cut from the hull's own outline just below the deck, so they
+    # never form a ledge beyond the hull side; above that they lean out < 45 degrees.
+    outline = hull.slice(deck - 0.6)
+
+    def base(x0, x1):
+        box = CS.square((x1 - x0, 20.0)).translate((x0, -10.0))
+        return (outline ^ box).extrude(0.61).translate((0, 0, deck - 0.6))
+
     hull += M.batch_hull(
-        [
-            rounded_box(-16.4, -9.5, 5.4, deck - 0.5, deck + 0.01),
-            rounded_box(-17.2, -10.4, 4.6, deck + 4.4, deck + 4.6),
-        ]
+        [base(stern - 1, -10.0), rounded_box(stern - 0.4, -11.0, 4.8, deck + 4.4, deck + 4.6)]
     )
     hull += M.batch_hull(
-        [
-            rounded_box(10.0, 15.8, 4.4, deck - 0.5, deck + 0.01),
-            rounded_box(10.4, 15.2, 3.8, deck + 2.0, deck + 2.2),
-        ]
+        [base(10.6, bow + 1), rounded_box(11.0, bow - 1.6, 3.9, deck + 2.0, deck + 2.2)]
     )
     # Recessed gun ports and stern lights: decoration that cannot snap off.
     cuts = []
-    for x in (-11.5, -7.0, -2.5, 2.5, 7.0):
-        a, b = 15.9, 6.1
+    for x in (-12.4, -7.6, -2.8, 2.0, 6.8):
+        a, b = 15.9 * k, 6.3
         y = b * np.sqrt(max(0.0, 1 - (x / a) ** 2))
         for s in (-1, 1):
             cuts.append(M.cube((1.7, 2.0, 1.7), True).translate((x, s * y, 4.4)))
-    for y in (-2.6, 0.0, 2.6):
-        cuts.append(M.cube((2.0, 1.5, 1.8), True).translate((-17.3, y, deck + 2.2)))
+    for y in (-2.7, 0.0, 2.7):
+        cuts.append(M.cube((2.0, 1.5, 1.8), True).translate((stern - 0.5, y, deck + 2.2)))
     hull -= union(cuts)
     parts = [hull]
     # Bowsprit at 50 degrees from horizontal: inside the overhang limit.
     a = np.radians(50)
-    start = np.array([14.5, 0, deck - 0.5])
+    start = np.array([bow - 2.6, 0, deck - 0.5])
     tip = start + 7.5 * np.array([np.cos(a), 0, np.sin(a)])
     parts += [tube(np.linspace(start, tip, 8), 1.5, 14), M.sphere(1.5, 20).translate(tip.tolist())]
-    # Sails and masts.
-    main_top = deck
+    # Square sails on three masts. Square sails face the bow, so from the beam they show
+    # their edges; the yards and the fore-and-aft sails below give the side view a ship.
+    fore_x, mizzen_x = 10.2, -10.2
+    tops = {}
     for x, tiers in [
-        (9.5, [(8.5, 13.5), (7.0, 11.0), (5.0, 8.0)]),
-        (0.0, [(10.0, 17.0), (8.5, 14.0), (6.5, 10.5)]),
-        (-9.5, [(8.0, 11.0), (6.0, 8.5), (4.5, 6.0)]),
+        (fore_x, [(8.5, 13.5), (7.0, 11.0), (5.0, 8.0)]),
+        (0.0, [(10.0, 17.0), (8.5, 14.0), (6.5, 10.5), (5.0, 7.0)]),
+        (mizzen_x, [(8.0, 11.0), (6.0, 8.5), (4.5, 6.0)]),
     ]:
-        sails, top = rig(x, deck - 0.5, tiers)
+        sails, top = rig(x, deck - 0.5, tiers, brace=30.0)
         parts.append(sails)
+        tops[x] = top
         if x:
             parts.append(M.cylinder(top + 2.0 - deck, 1.9, 1.9, 24).translate((x, 0, deck)))
             parts.append(M.sphere(2.3, 24).translate((x, 0, top + 2.0)))
-        else:
-            main_top = top
+    # Jib: from the bowsprit to the foremast head. Its foot is the 50 degree bowsprit,
+    # so it prints without support, and it braces the bowsprit against the foremast.
+    head = tops[fore_x] - 0.5
+    parts.append(
+        flat_sail(
+            [
+                (start[0], start[2] + 1.0),
+                (tip[0] - 0.6, tip[2] + 0.2),
+                (fore_x + 1.4, head),
+                (fore_x + 1.0, head - 3.0),
+            ]
+        )
+    )
+    # Staysails between the masts: each foot runs up a stay at 45 degrees or steeper,
+    # and each panel ties one mast head to the next.
+    for x0, x1, z0, z1 in [
+        (fore_x - 1.2, 1.4, head - 1.0, tops[0.0] - 1.0),
+        (mizzen_x + 1.2, -1.4, tops[mizzen_x] - 1.5, tops[mizzen_x] + 7.0),
+    ]:
+        assert abs(z1 - z0) >= abs(x1 - x0), "staysail foot would overhang"
+        xm = (x0 + x1) / 2
+        parts.append(flat_sail([(x0, z0), (x1, z1), (x1, z1 + 1.2), (xm, (z0 + z1) / 2 + 4.0)]))
+    # Spanker: stands on the stern castle roof, aft edge leaning in toward the mizzen.
+    roof = deck + 4.5
+    gaff = tops[mizzen_x] - 4.0
+    parts.append(
+        flat_sail(
+            [
+                (mizzen_x + 0.5, roof),
+                (stern + 0.2, roof),
+                (mizzen_x - 3.2, gaff),
+                (mizzen_x + 0.5, gaff + 2.0),
+            ]
+        )
+    )
     # Mainmast doubles as the spin axle: fairing, mast, crow's nest, shoulder, top pin.
     shoulder = top_pin_tip_z - KEEL_Z - 4.0
+    nest = tops[0.0] + 1.4
     parts.append(
         revolve(
             [
                 (0, deck - 1),
                 (6.2, deck - 1),
                 (MAST_R, deck + 6.0),
-                (MAST_R, shoulder),
-                (TOP_PIN_R, shoulder),
+                (MAST_R, nest + 0.8),
+                (0, nest + 0.8),
+            ],
+            48,
+        )
+    )
+    # Topmast above the crow's nest: laid rope like the cage ribs. Strand valleys stay
+    # at MAST_R, crowns swell 0.33 mm beyond it, and the lay fades out at both ends.
+    zs = np.arange(nest + 0.5, shoulder + 0.01, 0.25)
+    fade = smoothstep(nest + 0.5, nest + 3.0, zs) * (1 - smoothstep(shoulder - 6, shoulder - 3, zs))
+    path = np.column_stack([np.zeros_like(zs), np.zeros_like(zs), zs])
+    rope_r = MAST_R + 0.165 * fade
+    parts.append(tube(path, rope_r, 32, rope=(2, 0.06, 7.0), rope_weight=fade))
+    parts.append(
+        revolve(
+            [
+                (0, shoulder - 0.5),
+                (TOP_PIN_R, shoulder - 0.5),
                 (TOP_PIN_R, shoulder + 3.6),
                 (TOP_PIN_R - 0.4, shoulder + 4.0),
                 (0, shoulder + 4.0),
@@ -400,9 +489,16 @@ def ship(top_pin_tip_z: float) -> M:
             48,
         )
     )
-    nest = main_top + 1.8
     parts.append(
-        revolve([(MAST_R, nest - 1.6), (4.2, nest), (4.2, nest + 1.6), (MAST_R, nest + 1.6)], 48)
+        revolve(
+            [
+                (MAST_R - 0.3, nest - 1.9),
+                (4.2, nest),
+                (4.2, nest + 1.6),
+                (MAST_R - 0.3, nest + 1.6),
+            ],
+            48,
+        )
     )
     body = union(parts)
     # Keel socket: rides on the sea's pivot point; 45 degree roof prints cleanly.
