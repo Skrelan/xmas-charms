@@ -6,7 +6,7 @@ operation (analysis may contain warnings), 1 detected geometric validation failu
 unintended collision, 2 invalid input/runtime failure, 3 missing optional dependency
 or unsupported engine/check. `--help` documents final command signatures. Commands
 write only explicit output paths and refuse replacement. No dependency installation
-happens inside cadkit.
+happens inside firform.
 
 | Command | Input → result |
 | --- | --- |
@@ -36,14 +36,14 @@ parts for analysis. Color is hex RGB or RGBA; transparency is approximate.
 
 ## Python API
 
-`from cadkit import Design, as_mesh, Assembly, Part, Connection, Profile`.
+`from firform import Design, as_mesh, Assembly, Part, Connection, Profile`.
 `Design(id, revision="1")`; `add(id, geometry, **part_metadata)` accepts upstream
 `trimesh.Trimesh` or build123d Shape. `write(output, tolerance=0.05) -> Path` requires
 a new directory. Geometry uses upstream APIs directly, e.g. `Box(20,20,4) - Cylinder(2,8)`
 or `trimesh.Trimesh(vertices, faces, process=False)`.
 
 Scripts define `build(output: pathlib.Path) -> None` and write `output/assembly.json`.
-Cadkit invokes this function in a child process with the script directory as working
+FirForm invokes this function in a child process with the script directory as working
 directory and import path. `output` does not yet exist. `Design.write` handles it.
 Scripts can also write the documented manifest directly. Script stdout/stderr becomes
 a capped log tail, not CLI stdout. Use sibling modules freely, but package them as
@@ -57,7 +57,7 @@ and defaults define the Python signatures; CLI wraps the same functions.
 
 ## Manifest
 
-Generate the full schema with `cadkit schema assembly`. Unknown keys are errors.
+Generate the full schema with `firform schema assembly`. Unknown keys are errors.
 Top-level: `schema_version:"1.0"`, `id`, `revision`, `units:"mm"`, `parts`, optional
 `connections`, `printer_profile` (relative JSON path), `assembly_sequence`, `constraints`,
 `validation_status` (unverified/failed/geometry_checked). Status is metadata; validation

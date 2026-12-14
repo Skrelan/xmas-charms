@@ -30,7 +30,7 @@ def positive(text: str) -> float:
 
 
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(prog="cadkit", description=__doc__)
+    root = argparse.ArgumentParser(prog="firform", description=__doc__)
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor")
     schema = commands.add_parser("schema")

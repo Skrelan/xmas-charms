@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentic-cadkit"
+name = "firform"
 version = "0.1.0"
 description = "Local deterministic geometry tools for coding agents"
 requires-python = ">=3.12,<3.14"
@@ -17,7 +17,7 @@ cad = ["build123d>=0.10,<0.11"]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 
 [project.scripts]
-cadkit = "cadkit.cli:main"
+firform = "firform.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -30,4 +30,4 @@ line-length = 100
 select = ["E", "F", "I"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/cadkit"]
+packages = ["src/firform"]

@@ -51,10 +51,12 @@ def build(script: Path, output: Path, timeout: float = 120) -> dict:
     if output.exists():
         raise FileExistsError(f"output already exists: {output}; choose a new revision directory")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".cadkit-", dir=output.parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix=".firform-", dir=output.parent) as temporary:
         stage = Path(temporary) / "design"
         report = run_process(
-            [sys.executable, "-m", "cadkit.worker", str(script), str(stage)], timeout, script.parent
+            [sys.executable, "-m", "firform.worker", str(script), str(stage)],
+            timeout,
+            script.parent,
         )
         manifest = stage / "assembly.json"
         assembly = load_assembly(manifest)

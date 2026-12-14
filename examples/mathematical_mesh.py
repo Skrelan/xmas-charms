@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-from cadkit import Design
+from firform import Design
 
 
 def build(output: Path) -> None:
