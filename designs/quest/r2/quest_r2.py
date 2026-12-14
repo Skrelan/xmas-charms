@@ -1,0 +1,14 @@
+"""Quest r2: Fibonacci 5x8 laid-rope lattice, scroll collar, spinning galleon.
+
+Build with: uv run cadkit build designs/quest/r2/quest_r2.py -o NEW_DIR
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from quest import write_design  # noqa: E402
+
+
+def build(output: Path) -> None:
+    write_design(output, "phyllotaxis", "r2")

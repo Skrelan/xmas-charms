@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "quest-kit",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8815", "--bind", "127.0.0.1", "--directory", "build/quest/r2/release/kit"],
+      "port": 8815
+    }
+  ]
+}

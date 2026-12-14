@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "id": "quest-library-pla",
+  "technology": "FDM",
+  "material": "PLA",
+  "density_g_cm3": 1.24,
+  "build_volume_mm": [215, 215, 200],
+  "nozzle_mm": 0.4,
+  "layer_height_mm": 0.2,
+  "min_feature_mm": 2.0,
+  "preferred_wall_mm": 3.0,
+  "overhang_angle_deg": 45,
+  "supports": "avoid",
+  "mating_clearance_mm": 0.4,
+  "max_dimensions_mm": [80.0, 80.0, 100.0],
+  "max_weight_g": 25.0,
+  "max_colors": 3,
+  "max_parts": 4,
+  "allowed_joining_methods": ["twist-lock", "pivot", "journal-bearing"],
+  "adhesives_allowed": false,
+  "cleaning_targets": ["Soft brush reaches every surface through cage openings or the open base underside"],
+  "durability_targets": ["12-15 m (40-50 ft) accidental fall: design objective, physically unverified"],
+  "print_duration_target_minutes": 60,
+  "notes": [
+    "Build volume is the smaller Ultimaker S3/2+ class; verify the library machine.",
+    "max_weight_g is a preference; solid mass in cadkit reports is an upper bound."
+  ]
+}
