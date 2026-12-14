@@ -1,0 +1,13 @@
+# The repository already excludes build/ at every level.
+# Generated files from cadkit and the edition scripts
+/assembly.glb
+/assembly.json
+/profile.json
+/viewer.html
+/parts/
+/calibration/
+/concepts/
+/previews/
+/reports/*.json
+/revisions/
+/*.zip
