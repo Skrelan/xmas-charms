@@ -1,8 +1,15 @@
-# firform
+# FirForm
 
-FirForm helps engineers create and inspect 3D models with Python. Use it to check
-model dimensions, make images, inspect assemblies, and prepare separate parts for
-3D printing. You can write designs yourself or use a coding agent. No AI account or API key is needed to run firform.
+**Bring your ideas to life, one 3D design at a time.**
+
+FirForm helps you turn ideas into 3D models you can explore and prepare for printing.
+Whether you're a maker, artist, hobbyist, designer, engineer, or simply curious, you
+can use it to create something your own—from a decorative keepsake to a useful part.
+
+You can work with a coding agent to develop a design, or write the design in Python
+yourself. FirForm can show you what you made, check its dimensions, and organize its
+parts for 3D printing. The tools run on your computer and don't require an AI account
+or API key; an agent you choose may have its own account requirements.
 
 ## Design gallery
 
@@ -13,7 +20,7 @@ show CAD renders. Physical printing and assembly remain unverified.
 
 | Voyager | Quest |
 | :---: | :---: |
-| ![Voyager ornament with a ship and blue-and-gold frame](docs/gallery/voyager.png) | ![Quest ornament with a ship inside a white woven cage](docs/gallery/quest.png) |
+| <img src="docs/gallery/voyager.png" alt="Voyager ornament with a ship and blue-and-gold frame" width="360"> | <img src="docs/gallery/quest.png" alt="Quest ornament with a ship inside a white woven cage" width="360"> |
 
 Turn the wheel beneath Voyager to rotate the ship. The animation shows the intended motion.
 
@@ -27,15 +34,20 @@ Turn the wheel beneath Voyager to rotate the ship. The animation shows the inten
 
 ```mermaid
 flowchart LR
-    A[Write a Python design] --> B[Build 3D parts]
-    B --> C[Inspect and view]
-    C --> D{Need changes?}
-    D -->|Yes| A
-    D -->|No| E[Create a print package]
-    E --> F[Review and slice for your printer]
+    A[Imagine an idea] --> B[Create a design with code or an agent]
+    B --> C[See it in 3D]
+    C --> D{Want to change it?}
+    D -->|Yes| B
+    D -->|No| E[Prepare the parts]
+    E --> F[Review and print]
 ```
 
-## 1. Set up
+## Get started
+
+The steps below use a terminal—a place to type commands on your computer. If you
+use a coding agent, you can ask it to help you run them and explain the results.
+
+### 1. Set up
 
 You need a terminal, a copy of this repository, and [uv](https://docs.astral.sh/uv/getting-started/installation/),
 a Python environment manager. Follow the linked instructions to install uv for your
@@ -50,7 +62,7 @@ The first command installs Python 3.12 and the project's dependencies if needed.
 The second reports which tools are available. Installation needs internet access;
 normal firform commands work locally.
 
-## 2. Try an example
+### 2. Try an example
 
 This example builds three separate colored parts, checks them, and creates a package:
 
@@ -76,9 +88,10 @@ validation does not guarantee a successful print. Choose a **new output folder**
 time: firform avoids overwriting existing files. For example, replace `build/assembly`
 with `build/assembly2` and use that path in the following commands.
 
-## 3. Make your own design
+### 3. Make your own design
 
-Create a file called `my_design.py`:
+If you enjoy writing code, create a file called `my_design.py`. You can also ask a
+coding agent to help you create a design script:
 
 ```python
 from pathlib import Path
