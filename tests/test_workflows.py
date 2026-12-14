@@ -7,19 +7,19 @@ import pytest
 import trimesh
 from PIL import Image
 
-from cadkit import Design, Profile
-from cadkit.execution import build
-from cadkit.geometry import load_mesh
-from cadkit.inspection import inspect
-from cadkit.packaging import package
-from cadkit.visualization import render, section, viewer
+from firform import Design, Profile
+from firform.execution import build
+from firform.geometry import load_mesh
+from firform.inspection import inspect
+from firform.packaging import package
+from firform.visualization import render, section, viewer
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def cli(*arguments):
     result = subprocess.run(
-        [sys.executable, "-c", "from cadkit.cli import main; main()", *map(str, arguments)],
+        [sys.executable, "-c", "from firform.cli import main; main()", *map(str, arguments)],
         capture_output=True,
         text=True,
         timeout=120,

@@ -5,11 +5,11 @@ import pytest
 import trimesh
 from pydantic import ValidationError
 
-from cadkit import Assembly, Design, Part, Profile, as_mesh
-from cadkit.contracts import load_assembly, safe_path, write_json
-from cadkit.geometry import export_glb, load_mesh, parts
-from cadkit.inspection import clearance, collision, inspect_mesh, validate_mesh
-from cadkit.manufacturing import analyze, layout, orient
+from firform import Assembly, Design, Part, Profile, as_mesh
+from firform.contracts import load_assembly, safe_path, write_json
+from firform.geometry import export_glb, load_mesh, parts
+from firform.inspection import clearance, collision, inspect_mesh, validate_mesh
+from firform.manufacturing import analyze, layout, orient
 
 
 def fixture(tmp_path: Path, separation: float = 15) -> Path:

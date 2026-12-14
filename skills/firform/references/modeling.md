@@ -5,7 +5,7 @@ Solid CAD script:
 ```python
 from pathlib import Path
 from build123d import Box, Cylinder
-from cadkit import Design
+from firform import Design
 
 
 def build(output: Path) -> None:
@@ -21,7 +21,7 @@ Mathematical mesh script (an ellipsoid; arbitrary vertices/faces are also accept
 from pathlib import Path
 import numpy as np
 import trimesh
-from cadkit import Design
+from firform import Design
 
 
 def build(output: Path) -> None:
@@ -33,12 +33,12 @@ def build(output: Path) -> None:
 ```
 
 Use the full upstream APIs for sweeps, lofts, fillets, implicit fields and organic
-meshes. External Blender modeling can export triangles/STL for ingestion; cadkit does
+meshes. External Blender modeling can export triangles/STL for ingestion; firform does
 not launch Blender. Avoid lossless mesh-to-solid assumptions. Choose tessellation
 resolution intentionally, inspect silhouettes, and retain editable source.
 
 For original creative objects, translate references into broad design vocabulary:
 nautical rigging, gothic tracery, flowing biomorphic ribs, geometric star patterns.
 Develop original silhouettes and details instead of reproducing distinctive protected
-characters, logos, props or commercial merchandise. Cadkit does not determine legal
+characters, logos, props or commercial merchandise. FirForm does not determine legal
 compliance or certify originality.

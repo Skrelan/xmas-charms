@@ -1,4 +1,4 @@
-# Working on cadkit
+# Working on firform
 Use Python 3.12 and uv. Preserve the existing CC0 license. Geometry is in millimeters,
 right-handed Z-up coordinates. Keep tools deterministic and reports explicit about
 unsupported checks and estimation assumptions. Never silently repair input geometry.
