@@ -5,6 +5,21 @@ model dimensions, make images, inspect assemblies, and prepare separate parts fo
 3D printing. You can write designs yourself or use a coding agent such as Codex or
 Claude Code. No AI account or API key is needed to run firform.
 
+## Design gallery
+
+Two maritime-inspired ornaments show what coding agents can create with the framework.
+These are renderings of generated 3D models; physical printing and assembly have not
+been verified.
+
+| Voyager · Codex | Quest · Claude Code |
+| :---: | :---: |
+| ![Voyager ornament with a ship and blue-and-gold frame](docs/gallery/voyager.png) | ![Quest ornament with a ship inside a white woven cage](docs/gallery/quest.png) |
+
+**Voyager in motion:** the animation illustrates the intended movement of the ship
+and wheel. It is a model preview, not footage of a physical mechanism.
+
+![Animated rendering of the Voyager ornament](docs/gallery/voyager-motion.gif)
+
 ```mermaid
 flowchart LR
     A[Write a Python design] --> B[Build 3D parts]
