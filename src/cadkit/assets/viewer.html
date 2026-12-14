@@ -1,12 +1,19 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>cadkit assembly viewer</title>
 <style>body{margin:0;background:#edf0f3;color:#243040;font:14px system-ui}canvas{width:100vw;height:100vh;display:block;touch-action:none}aside{position:absolute;top:16px;left:16px;padding:16px;background:#fffe;border-radius:8px;max-width:260px}label{display:block;margin:8px 0}button{margin:4px}p{font-size:12px}</style>
 <canvas id="canvas" aria-label="Interactive model"></canvas><aside><strong>cadkit · assembly (mm)</strong><div id="parts"></div>
+<div id="motion" hidden><label>Turn <span id="moving"></span>
+<input type="range" id="turn" min="0" max="360" step="1" value="0">
+<output id="degrees" for="turn"></output></label></div>
 <label>Explode <input id="explode" type="range" min="0" max="1" step=".01" value="0"></label>
 <label><input id="wire" type="checkbox"> Wireframe</label><button id="reset">Reset view</button><p>Drag to rotate · wheel to zoom<br>Shift-drag / right-drag to pan<br>Software preview; approximate transparency and depth sorting.</p></aside>
 <script>
 const model=__MODEL_DATA__;
 const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
-let yaw=-.6,pitch=.5,zoom=1,pan=[0,0],drag=null;
+const moving=model.filter(p=>p.rotates),turn=document.getElementById("turn");
+document.getElementById("motion").hidden=!moving.length;
+document.getElementById("moving").textContent=moving.map(p=>p.id).join(" + ");
+const yaw0=moving.length?-.08:-.6,pitch0=moving.length ? .09 : .5;
+let yaw=yaw0,pitch=pitch0,zoom=1,pan=[0,0],drag=null;
 const all=model.flatMap(p=>p.vertices);
 const lo=[0,1,2].map(i=>Math.min(...all.map(v=>v[i]).slice(0,50000)));
 const hi=[0,1,2].map(i=>Math.max(...all.map(v=>v[i]).slice(0,50000)));
@@ -22,9 +29,18 @@ for(const [i,p] of model.entries()){
 function draw(){
  canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.clearRect(0,0,innerWidth,innerHeight);
  const scale=Math.min(innerWidth,innerHeight)*.7/span*zoom,ex=+document.getElementById('explode').value*span;
- const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),tri=[];
+ const angle=Number(turn.value)*Math.PI/180;
+ document.getElementById("degrees").textContent=turn.value+"°";
+ const cp=Math.cos(pitch),sp=Math.sin(pitch),tri=[];
  for(const p of model){if(!p.visible)continue;
-  const vertices=p.vertices.map(v=>{let [x,y,z]=v.map((w,i)=>w-center[i]+p.direction[i]*ex);let a=cy*x-sy*y,b=sy*x+cy*y;return[a,cp*z-sp*b,cp*b+sp*z];});
+  const phi=p.rotates?angle:0,c=Math.cos(phi),s=Math.sin(phi);
+  const cy=Math.cos(yaw),sy=Math.sin(yaw);
+  const vertices=p.vertices.map(([x,y,z])=>{
+    const u=c*x-s*y-center[0]+p.direction[0]*ex,v=s*x+c*y-center[1]+p.direction[1]*ex;
+    const h=z-center[2]+p.direction[2]*ex;
+    const a=cy*u-sy*v,b=(moving.length?-1:1)*(sy*u+cy*v);
+    return [a,cp*h-sp*b,cp*b+sp*h];
+  });
   for(const f of p.faces){const v=f.map(i=>vertices[i]);tri.push({v,depth:v.reduce((s,w)=>s+w[2],0)/3,color:p.color});}
  }
  tri.sort((a,b)=>a.depth-b.depth);
@@ -33,6 +49,8 @@ function draw(){
 canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};canvas.setPointerCapture(e.pointerId);};
 canvas.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.pan){pan[0]+=dx;pan[1]+=dy;}else{yaw+=dx*.01;pitch=Math.max(-1.55,Math.min(1.55,pitch+dy*.01));}drag.x=e.clientX;drag.y=e.clientY;draw();};
 canvas.onpointerup=()=>drag=null;canvas.oncontextmenu=e=>e.preventDefault();canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.05,Math.min(20,zoom*Math.exp(-e.deltaY*.001)));draw();};
+let pending=false;
+turn.oninput=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw();});}};
 document.getElementById('explode').oninput=draw;document.getElementById('wire').onchange=draw;
-document.getElementById('reset').onclick=()=>{yaw=-.6;pitch=.5;zoom=1;pan=[0,0];document.getElementById('explode').value=0;draw();};window.onresize=draw;draw();
+document.getElementById('reset').onclick=()=>{yaw=yaw0;pitch=pitch0;turn.value=0;zoom=1;pan=[0,0];document.getElementById('explode').value=0;draw();};window.onresize=draw;draw();
 </script></html>
