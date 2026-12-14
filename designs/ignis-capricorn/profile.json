@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "ignis-library-ultimaker-pla",
+  "technology": "FDM",
+  "material": "PLA",
+  "density_g_cm3": 1.24,
+  "build_volume_mm": [215, 215, 200],
+  "nozzle_mm": 0.4,
+  "layer_height_mm": 0.2,
+  "min_feature_mm": 1.2,
+  "preferred_wall_mm": 3.0,
+  "overhang_angle_deg": 45,
+  "supports": "avoid",
+  "mating_clearance_mm": 0.25,
+  "max_dimensions_mm": [75.0, 75.0, 100.0],
+  "max_weight_g": 35.0,
+  "max_colors": 6,
+  "max_parts": 6,
+  "allowed_joining_methods": ["gravity-seated bayonet", "keyed slip-fit bosses", "captured pins"],
+  "adhesives_allowed": false,
+  "cleaning_targets": ["Soft brush and cloth", "Tool-free disassembly into six parts", "No trapped supports"],
+  "durability_targets": [
+    "Rounded exterior, captured interior stack, no snap tabs",
+    "Progressive physical drop protocol to 12.2 m: unverified until tested"
+  ],
+  "print_duration_target_minutes": 60,
+  "notes": [
+    "Conservative common volume for Ultimaker 2+/3/S3/S5 class printers at public libraries.",
+    "Preferences are design objectives, not validated strength or cleaning claims."
+  ]
+}
