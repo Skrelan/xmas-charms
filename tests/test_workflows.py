@@ -105,7 +105,7 @@ def test_cli(tmp_path):
     assert cli("assembly", "validate", path)[1]["manifest_valid"]
     assert cli("export", path, "-o", tmp_path / "cube.stl")[0] == 0
     assert cli("export", path, "-o", tmp_path / "cube.stl")[0] == 2
-    assert cli("export", path, "-o", tmp_path / "cube.3mf")[0] == 2
+    assert cli("export", path, "-o", tmp_path / "cube.3mf")[0] == 0
     assert (
         cli(
             "slice",

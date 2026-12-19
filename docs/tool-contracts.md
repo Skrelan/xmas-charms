@@ -25,8 +25,8 @@ happens inside firform.
 | `analyze INPUT [--profile JSON]` | Fit, solid material mass, overhang estimates, preferences/warnings, unsupported list |
 | `orient INPUT [--profile JSON]` | Six candidate rotations and scores per part; additional transform acts after existing print transform |
 | `layout INPUT [--profile JSON] [--gap 5]` | Proposed complete print transforms for each quantity; no model mutation |
-| `export INPUT -o STL/STEP/GLB` | `--part ID` for multi-part STL/STEP; `--space local/assembly/print` for STL |
-| `package MANIFEST -o DIRECTORY [--profile JSON]` | Manifest, declared geometry/source, per-part print STL, previews, GLB, offline viewer and reports |
+| `export INPUT -o STL/3MF/STEP/GLB` | `--part ID` for multi-part STL/STEP; `--space local/assembly/print` for STL/3MF |
+| `package MANIFEST -o DIRECTORY [--profile JSON]` | Manifest, declared geometry/source, per-part print STL and 3MF, assembled 3MF, previews, GLB, offline viewer and reports |
 | `slice PRINT_STL -o GCODE --config INI [--engine prusa-slicer] [--timeout 300]` | Real PrusaSlicer execution when installed; otherwise unsupported; never submits to printer |
 
 Render flags: `--size 768` pixels per view (64..4096), `--camera ELEVATION AZIMUTH`
@@ -50,7 +50,7 @@ a capped log tail, not CLI stdout. Use sibling modules freely, but package them 
 declared source files if source portability is needed. `design.py` is retained by build.
 
 Other public tools: `geometry.parts(path, space="assembly")`, `geometry.load_mesh`,
-`geometry.export_glb`, `inspection.inspect(path, validation_only=False)`,
+`geometry.export_glb`, `geometry.export_3mf`, `inspection.inspect(path, validation_only=False)`,
 `visualization.render`, `visualization.section`, `visualization.viewer`,
 `manufacturing.analyze/orient/layout`, `packaging.package`. Their type annotations
 and defaults define the Python signatures; CLI wraps the same functions.
@@ -72,7 +72,13 @@ reference two distinct existing IDs and record a free-form `method`, optional
 are metadata, not automatically certified. Quantities do not introduce assembly
 instances. Add a separate part record/transform for each placed instance.
 
-Package `parts/` remains part-local. Package `print/` STLs have print transforms
+3MF export defaults to assembly space for a manifest, or local space when a part is selected.
+`--space print` applies print transforms, but multiple parts may overlap; use separate
+per-part files for separate print jobs. 3MF includes millimeter units, named parts and
+base material colors. Quantity is not expanded, and printer/slicer settings are absent.
+3MF input is not implemented.
+
+Package `parts/` remains part-local. Package `print/` STL and 3MF files have print transforms
 baked in. Each quantity prints that file repeatedly. GLB is assembled and converts to
 meters/Y-up. Reports use mm and include the full effective profile and assumptions.
 `geometry_checked` only records the narrow topology checks. No repair is implicit.

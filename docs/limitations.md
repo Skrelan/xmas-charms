@@ -29,9 +29,10 @@
   and transparency can be imperfect. The canvas viewer uses painter sorting and
   orthographic projection; large meshes can be slow. No decimation is performed.
   Material appearance is an RGBA preview, not a filament/lighting simulation.
-- GLB follows meters/Y-up, while STL is unitless and assumed mm. Mesh-derived GLB/STL
-  do not retain CAD editability. STEP requires preserved solid CAD exports. Reliable
-  3MF interoperability, repair and revision comparison are not implemented.
+- GLB follows meters/Y-up, while STL is unitless and assumed mm. 3MF exports use mm
+  and named colored mesh objects. 3MF import, slicer-specific settings and real slicer
+  interoperability are unverified. Mesh-derived formats do not retain CAD editability.
+  STEP requires preserved solid CAD exports. Repair and comparison are not implemented.
 - The PrusaSlicer command adapter requires a real binary and explicit INI. No slicer
   was present during development; its real execution remains unverified. Core tests
   exercise missing-engine behavior. No fabricated time or support estimate is returned.

@@ -23,6 +23,8 @@ def as_mesh(
 
 
 def load_mesh(path: Path) -> trimesh.Trimesh:
+    if path.suffix.lower() == ".3mf":
+        raise ValueError("3MF import is not supported; use STL or a FirForm assembly manifest")
     if path.suffix.lower() in {".step", ".stp"}:
         from build123d import import_step
 
@@ -109,3 +111,44 @@ def export_glb(path: Path, output: Path, explode: float = 0) -> None:
     model.apply_scale(0.001)
     with output.open("xb") as stream:
         stream.write(model.export(file_type="glb"))
+
+
+def export_3mf(items: list[tuple[Part, trimesh.Trimesh]], output: Path) -> None:
+    """Write named, colored mesh objects in millimeters using lib3mf.
+
+    Meshes must already be in the desired coordinate space. Quantity represents
+    print copies in the manifest and is not expanded into overlapping build items.
+    """
+    import lib3mf
+
+    if not items:
+        raise ValueError("no parts selected for 3MF export")
+    wrapper = lib3mf.get_wrapper()
+    model = wrapper.CreateModel()
+    model.SetUnit(lib3mf.ModelUnit.MilliMeter)
+    materials = model.AddBaseMaterialGroup()
+    for part, mesh in items:
+        if not len(mesh.faces) or not np.isfinite(mesh.vertices).all():
+            raise ValueError(f"part {part.id} has empty geometry or nonfinite coordinates")
+        obj = model.AddMeshObject()
+        obj.SetName(part.id)
+        vertices = []
+        for vertex in mesh.vertices:
+            position = lib3mf.Position()
+            position.Coordinates[:] = vertex.tolist()
+            vertices.append(position)
+        triangles = []
+        for face in mesh.faces:
+            triangle = lib3mf.Triangle()
+            triangle.Indices[:] = face.tolist()
+            triangles.append(triangle)
+        obj.SetGeometry(vertices, triangles)
+        rgba = list(bytes.fromhex(part.color[1:]))
+        if len(rgba) == 3:
+            rgba.append(255)
+        material_index = materials.AddMaterial(part.material, wrapper.RGBAToColor(*rgba))
+        obj.SetObjectLevelProperty(materials.GetResourceID(), material_index)
+        model.AddBuildItem(obj, wrapper.GetIdentityTransform())
+    data = model.QueryWriter("3mf").WriteToBuffer()
+    with output.open("xb") as stream:
+        stream.write(bytes(data))

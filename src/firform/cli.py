@@ -17,7 +17,7 @@ import numpy as np
 
 from .contracts import Assembly, Profile, load_assembly, safe_path
 from .execution import build, run_process
-from .geometry import export_glb, parts
+from .geometry import export_3mf, export_glb, parts
 from .inspection import clearance, collision, inspect
 from .manufacturing import analyze, layout, orient
 
@@ -93,7 +93,7 @@ def parser() -> argparse.ArgumentParser:
             command.add_argument("--normal", type=float, nargs=3, default=[0, 0, 1])
         if name == "export":
             command.add_argument("--part", help="Part id required for multi-part STL/STEP exports")
-            command.add_argument("--space", choices=["local", "assembly", "print"], default="local")
+            command.add_argument("--space", choices=["local", "assembly", "print"], default=None)
         if name == "slice":
             command.add_argument(
                 "--engine", default="prusa-slicer", help="PrusaSlicer CLI executable"
@@ -147,9 +147,21 @@ def export(args: argparse.Namespace) -> dict:
     if args.output.exists():
         raise FileExistsError(args.output)
     if suffix == ".glb":
-        if args.space != "local" or args.part:
+        if args.space not in (None, "local") or args.part:
             raise ValueError("GLB exports the entire assembly; omit --space and --part")
         export_glb(args.input, args.output)
+    elif suffix == ".3mf":
+        # The manifest's default is an assembled view; single parts default local.
+        space = args.space or ("local" if args.part else "assembly")
+        items = parts(args.input, "print" if space == "print" else "assembly")
+        if args.part:
+            items = [(part, mesh) for part, mesh in items if part.id == args.part]
+            if not items:
+                raise ValueError(f"unknown part: {args.part}")
+        if space == "local":
+            for part, mesh in items:
+                mesh.apply_transform(np.linalg.inv(part.transform))
+        export_3mf(items, args.output)
     elif suffix == ".stl":
         space = "print" if args.space == "print" else "assembly"
         items = parts(args.input, space)
@@ -160,12 +172,12 @@ def export(args: argparse.Namespace) -> dict:
                 "select exactly one part with --part; use package for independent part exports"
             )
         part, mesh = items[0]
-        if args.space == "local":
+        if args.space in (None, "local"):
             mesh.apply_transform(np.linalg.inv(part.transform))
         with args.output.open("xb") as stream:
             stream.write(mesh.export(file_type="stl"))
     elif suffix in {".step", ".stp"}:
-        if args.space != "local":
+        if args.space not in (None, "local"):
             raise ValueError("STEP export preserves source CAD in local space; omit --space")
         assembly = load_assembly(args.input)
         selected = [p for p in assembly.parts if not args.part or p.id == args.part]
@@ -176,7 +188,7 @@ def export(args: argparse.Namespace) -> dict:
         with args.output.open("xb") as stream:
             stream.write(safe_path(args.input.parent, selected[0].exports["step"]).read_bytes())
     else:
-        raise ValueError("supported exports: .stl, .step/.stp (preserved CAD), .glb; 3MF deferred")
+        raise ValueError("supported exports: .stl, .3mf, .step/.stp (preserved CAD), .glb")
     return {"schema_version": "1.0", "output": str(args.output), "format": suffix[1:]}
 
 

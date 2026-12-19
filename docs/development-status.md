@@ -1,5 +1,15 @@
 # Development status and handoff
 
+3MF support: `firform export ... -o file.3mf` writes named colored mesh objects in
+mm. `firform package` writes assembled and per-part print-space 3MF alongside STL.
+Tests inspect archive structure, units, colors, positions and part counts; lib3mf
+reads its own output. Full suite: 22 passed on macOS arm64; four existing Trimesh
+warnings. Focused `ruff check src/firform tests` passed; repository-wide Ruff has
+existing import-order failures in `designs/`.
+real slicer interoperability, 3MF input, printer settings and physical prints remain
+unverified. Run `uv run --extra cad pytest -q` and `uv run ruff check .`.
+The lib3mf 2.5 wheels in the lock do not cover Linux arm64.
+
 2026-12-13. Working prototype; initial release is not declared complete.
 
 Milestones 0 and 1: foundation, contracts, optional build123d CAD, arbitrary Trimesh,
