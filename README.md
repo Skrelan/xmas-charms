@@ -75,13 +75,15 @@ uv run firform package build/assembly/assembly.json -o build/manufacturing
 
 Look in `build/manufacturing/` for:
 
-- `print/`: one STL file for each part, ready to review in a slicer.
+- `print/`: STL and 3MF files for each part; choose either format in your slicer.
 - `previews/`: images of the assembled and exploded model.
 - `viewer.html`: an offline interactive view. Open it in your browser to rotate,
   zoom, pan, and show or hide parts.
 - `instructions.md`, `validation.json`, and `manufacturing.json`: part information,
   checks, estimates, and their assumptions.
 - `assembly.glb`: a colored 3D model for compatible viewers.
+- `assembly.3mf`: a colored assembled model for inspection; use the individual
+  files in `print/` for separate print jobs.
 
 Each command prints a compact JSON report in the terminal. A successful build or
 validation does not guarantee a successful print. Choose a **new output folder** each
@@ -152,8 +154,8 @@ Review the reports and use a slicer configured for your own printer and material
 FirForm can estimate build-volume fit, solid-material mass, and overhang area, but it
 does not currently verify wall thickness, structural strength, cleaning access, or
 assembly motion. The slicer integration has not been tested with a real slicer.
-Physical printing, assembly, and durability have not yet been verified. STL files
-have no reliable unit or color metadata; treat dimensions as millimeters and use the
+Physical printing, assembly, and durability have not yet been verified. 3MF files include millimeter units and part colors, but do not include printer or
+slicer settings. STL files have no reliable unit or color metadata; treat dimensions as millimeters and use the
 package instructions for material and color.
 
 Only run design scripts you trust. `firform build` executes Python with your user

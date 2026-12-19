@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 from .contracts import Profile, load_assembly, safe_path, write_json
-from .geometry import export_glb, parts
+from .geometry import export_3mf, export_glb, parts
 from .inspection import collision, inspect
 from .manufacturing import analyze
 from .visualization import render, viewer
@@ -48,6 +48,8 @@ def package(path: Path, output: Path, profile: Profile) -> dict:
         (stage / "print").mkdir()
         for part, mesh in parts(path, "print"):
             mesh.export(stage / "print" / f"{part.id}.stl")
+            export_3mf([(part, mesh)], stage / "print" / f"{part.id}.3mf")
+        export_3mf(parts(path), stage / "assembly.3mf")
         export_glb(path, stage / "assembly.glb")
         render(path, stage / "previews" / "assembled.png", size=512, dimensions=True)
         render(path, stage / "previews" / "exploded.png", size=512, explode=10)
@@ -56,8 +58,9 @@ def package(path: Path, output: Path, profile: Profile) -> dict:
         instructions = [
             f"# {assembly.id} · revision {assembly.revision}",
             "",
-            "Units: mm. Print the files in print/ independently; STL is unitless.",
-            "Print-space transforms are baked into print/ STLs; do not apply them twice.",
+            "Units: mm. Print each part from either STL or 3MF in print/; STL is unitless.",
+            "Print-space transforms are baked into print/ files; do not apply them twice.",
+            "assembly.3mf is an assembled preview; parts may overlap on the build plate.",
             "parts/ preserves part-local geometry. assembly.json preserves placements.",
             "",
         ]

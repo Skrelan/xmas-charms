@@ -10,7 +10,8 @@ facilities. Binary distributions can contain additional licensed components; ins
 installed distribution notices when redistributing. Upstream APIs and activity were
 reviewed at [build123d](https://github.com/build123d/build123d),
 [Trimesh](https://trimesh.org/) and [Manifold](https://pypi.org/project/manifold3d/).
-The existing repository LICENSE is CC0; it has not been changed. MIT or Apache-2.0
+lib3mf 2.5.0 (BSD-2-Clause) provides 3MF writing; its locked wheels cover macOS,
+Linux x86-64, and Windows x86-64, not Linux arm64. The existing repository LICENSE is CC0; it has not been changed. MIT or Apache-2.0
 would be reasonable options if the owner chooses a conventional software license,
 subject to third-party notice obligations; no relicensing decision has been made.
 

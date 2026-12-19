@@ -29,9 +29,11 @@ contact, --size pixels per view, --camera elevation azimuth degrees, --wireframe
 x y z --normal x y z` cuts the actual geometry. RGBA transparency is approximate.
 
 `export -o file.stl --part ID --space local/assembly/print` selects placement.
+`export -o file.3mf` writes named, colored parts in mm; use `--part ID --space print`
+for an individually oriented part. Assembly export is not a build-plate layout.
 STEP requires a preserved CAD export, GLB exports the entire colored assembly.
 `package -o NEW_DIRECTORY` preserves source/local geometry, bakes print transforms
-into print/ STLs, writes previews, GLB, viewer, validation/manufacturing reports and
+into print/ STL and 3MF files, writes previews, GLB, viewer, validation/manufacturing reports and
 instructions. No overwrites. Source helper modules require explicit source declarations.
 Profiles passed with --profile override the built-in generic FDM PLA; manifest profile
 references are not silently loaded. Profile JSON and full assumptions appear in reports.
